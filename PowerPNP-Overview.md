@@ -27,3 +27,32 @@
 * Player character advancement
 * Map creation
 * Content catalog
+
+# Conceptual Architecture
+* Database layer
+** Account: Includes references to PCs created by the account and open games (including player/GM status)
+** Character: Includes stats, inventory, spells, etc.
+** Player: Inherits Character via FK and adds additional character sheet details
+** PlayerType: Includes class-specific details and leveling
+** Object: Can't interact with plain objects
+** Item: Can interact with items, inherits Object via FK
+** Action: Maybe divide into Skill, Stance, Attack, Spell?
+** Location: Includes references to other locations
+** Game: Includes references to all existing game content, including player/NPC positions and possibly dialog
+* Server layer
+** DAO functions
+** Game functions: Includes initiation, save, load, join, leave
+** Account functions: Includes moderation (block, ban, etc.)
+** Content catalog functions
+* Client functions
+* General interfaces
+** Home: includes account creation and game search
+** My games
+** Help pages
+* Client (GM) interface
+** Game creation
+** Game mission control: includes current state of game, pending player actions, chat, and content control
+* Client (PC) interface
+** Player character creation
+** Game: includes current state of game, available actions, and chat
+** Player character: includes character sheet data
